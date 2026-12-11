@@ -139,7 +139,7 @@ function talk(round, speaker) {
 function renderStudent() {
   if (state.step < 0) { main.innerHTML = studentHome(); return; }
   if (state.done) {
-    main.innerHTML = '<section class="panel"><h1>Ćwiczenie zakończone</h1><p>Sprawdź, czy wysłano odpowiedzi w trzech etapach ankiety szkolnej.</p><button id="restart">Ekran startowy</button></section>';
+    main.innerHTML = '<section class="panel"><h1>Ćwiczenie zakończone</h1><p>Sprawdź, czy wysłano odpowiedzi w trzech etapach ankiety szkolnej.</p><div class="row"><button id="studentprev">Wróć do dyskusji</button><button id="restart">Ekran startowy</button></div></section>';
     return;
   }
   const [span, , name, kind, round, speaker] = STEPS[state.step];
@@ -156,7 +156,8 @@ function renderStudent() {
     <div class="timeline" aria-hidden="true">${STEPS.map((_, index) => `<i class="${index < state.step ? 'done' : index === state.step ? 'now' : ''}"></i>`).join('')}</div>
     <div class="row" style="margin-top:12px">${timerButton()}</div></section>
     <section class="panel">${content}</section><div class="nav"><small>Przejdź dalej na sygnał prowadzącego.</small>
-    <button class="primary" id="next" ${kind === 'choose' && !state.chosen[round] ? 'disabled' : ''}>${state.step === STEPS.length - 1 ? 'Zakończ' : 'Następny etap'}</button></div>`;
+    <div class="row">${state.step > 0 ? '<button id="studentprev">Poprzedni etap</button>' : ''}
+    <button class="primary" id="next" ${kind === 'choose' && !state.chosen[round] ? 'disabled' : ''}>${state.step === STEPS.length - 1 ? 'Zakończ' : 'Następny etap'}</button></div></div>`;
 }
 
 function timerButton() {
@@ -250,6 +251,9 @@ main.addEventListener('click', event => {
       break;
     case 'teacherprev': goTo(state.step - 1); return;
     case 'teachernext': goTo(state.step + 1); return;
+    case 'studentprev':
+      if (state.step > 0) goTo(state.done ? state.step : state.step - 1);
+      return;
     case 'timer':
       if (state.deadline) {
         state.seconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
