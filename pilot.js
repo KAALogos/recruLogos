@@ -84,7 +84,7 @@ function studentHome() {
 
 function digitalMaterials() {
   const link = typeof SCHOOL_MATERIALS_URL === 'string' ? SCHOOL_MATERIALS_URL : '';
-  if (Object.keys(TASKS).length || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(link)) return '';
+  if (Object.keys(TASKS).length || !/^https:\/\/script\.google\.com\/(?:a\/macros\/slo5\.edu\.pl|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(link)) return '';
   const query = new URLSearchParams({ route: state.route, mode: 'digital', role: state.role });
   return `<p><a id="school-start" class="survey-link" href="${escape(`${link}?${query}`)}" target="_blank" rel="noopener noreferrer">Rozpocznij w domenie szkolnej (nowa karta)</a></p>`;
 }
